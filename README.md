@@ -74,5 +74,5 @@ RootzHairCo/
 
 ## Author
 
-**Anele Ralatala**
+**Anele Ralarala**
 - GitHub: [Aneleenzo0504](https://github.com/Aneleenzo0504)
