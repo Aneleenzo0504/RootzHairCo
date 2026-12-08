@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="rootz-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body class="login-page">
+    <svg class="login-clip-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="loginPhotoClip" clipPathUnits="objectBoundingBox">
+          <path d="M0,0 H0.905 C0.80,0.055 0.98,0.10 0.86,0.165 C0.70,0.24 0.99,0.30 0.835,0.385 C0.66,0.48 0.98,0.545 0.88,0.63 C0.74,0.74 1.00,0.82 0.86,0.90 C0.80,0.95 0.83,0.99 0.76,1 H0 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="login-split">
+      <aside class="login-photo" aria-hidden="true">
+        <img
+          class="login-photo-img"
+          src="assets/rootz_salon_left_background.png"
+          alt=""
+        />
+        <svg class="login-wave-stroke" viewBox="0 0 1 1" preserveAspectRatio="none">
+          <path
+            d="M0.905,0 C0.80,0.055 0.98,0.10 0.86,0.165 C0.70,0.24 0.99,0.30 0.835,0.385 C0.66,0.48 0.98,0.545 0.88,0.63 C0.74,0.74 1.00,0.82 0.86,0.90 C0.80,0.95 0.83,0.99 0.76,1"
+            fill="none"
+            stroke="var(--primary-color)"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </aside>
+
+      <main class="login-shell login-panel">
+        <div class="login-blob login-blob--tr" aria-hidden="true"></div>
+        <div class="login-blob login-blob--br" aria-hidden="true"></div>
+
+        <div class="login-panel-inner">
+          <div class="login-card" id="loginCard">
+            <div class="login-card-logo">
+              <div class="logo logo--light logo--lg" data-logo></div>
+            </div>
+            <p class="login-switch-note d-none" id="loginSwitchNote"></p>
+            <form id="formLogin" novalidate>
+              <div class="alert alert-danger d-none" id="loginAlert" role="alert"></div>
+              <div class="mb-3">
+                <label class="form-label" for="loginEmail">Email</label>
+                <div class="login-field">
+                  <i class="fa-regular fa-envelope login-field-icon" aria-hidden="true"></i>
+                  <input
+                    class="form-control"
+                    id="loginEmail"
+                    type="email"
+                    autocomplete="username"
+                    placeholder="Enter your email"
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="loginPassword">Password</label>
+                <div class="password-field login-field">
+                  <i class="fa-solid fa-lock login-field-icon" aria-hidden="true"></i>
+                  <input
+                    class="form-control"
+                    id="loginPassword"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                  />
+                  <button type="button" class="password-toggle" aria-label="Show password">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="login-submit" id="loginBtn">
+                Sign In <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </form>
+            <p class="login-register-prompt login-forgot-prompt">
+              <a href="#forgotCard" id="forgotLink">Forgot password?</a>
+            </p>
+            <p class="login-register-prompt">
+              <a href="#loginRegisterCard" id="loginRegisterLink">New Client? Book Here</a>
+            </p>
+          </div>
+
+          <div class="login-card d-none" id="forgotCard">
+            <p class="login-label">Reset password</p>
+            <p class="login-lead login-register-lead">We’ll email a link so you can choose a new password.</p>
+            <form id="formForgot" novalidate>
+              <div class="alert alert-danger d-none" id="forgotAlert" role="alert"></div>
+              <div class="mb-3">
+                <label class="form-label" for="forgotEmail">Email</label>
+                <div class="login-field">
+                  <i class="fa-regular fa-envelope login-field-icon" aria-hidden="true"></i>
+                  <input
+                    class="form-control"
+                    id="forgotEmail"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="Enter your email"
+                  />
+                </div>
+              </div>
+              <button type="submit" class="login-submit" id="forgotBtn">Send reset link</button>
+              <button type="button" class="login-back" id="forgotBack">Back to sign in</button>
+            </form>
+          </div>
+
+          <div class="login-card d-none" id="loginBookedCard">
+            <p class="login-label">Booking confirmed</p>
+            <p class="login-lead login-register-lead" id="bookConfirmText">Your appointment is booked and a client profile has been created.</p>
+            <p class="login-lead login-register-lead">You are not signed in yet. The salon will set up your login when it’s ready — until then you don’t need a password.</p>
+            <button type="button" class="login-submit" id="bookedBack">Back to sign in</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="vendor/sb-admin/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/password-toggle.js"></script>
+    <script src="js/booking-wizard.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="rootz-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Profile — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body data-page="profile">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Rootz Hair Co home">
+        <span class="brand-logo-pill"><span class="logo logo--light logo--sm" data-logo></span></span>
+      </a>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search appointments, clients, or services..." aria-label="Search" /></label>
+      <div class="top-right">
+        <button type="button" class="shell-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+        <span class="bell"><i class="fa-regular fa-bell"></i><i class="dot"></i></span>
+        <div class="dropdown">
+          <a class="user" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar" id="navUserAvatar">RH</span>
+            <div><b id="navUserName">Loading…</b><small id="navUserRole"></small></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+            <li><a class="dropdown-item" href="login.html" id="navLogout">Log out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav class="nav">
+        <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a data-nav="appointments" href="appointments.html"><i class="fa-regular fa-calendar-check"></i>Appointments</a>
+        <a data-nav="weddings" href="weddings.html"><i class="fa-regular fa-gem"></i>Weddings</a>
+        <a data-nav="clients" href="clients.html"><i class="fa-solid fa-user-group"></i>Clients</a>
+        <a data-nav="inventory" href="inventory.html"><i class="fa-solid fa-box"></i>Inventory</a>
+        <a data-nav="checkout" href="checkout.html"><i class="fa-regular fa-credit-card"></i>Payments</a>
+        <a data-nav="users" href="users.html"><i class="fa-solid fa-user-gear"></i>User Accounts</a>
+        <a data-nav="profile" href="profile.html"><i class="fa-regular fa-circle-user"></i>My Profile</a>
+        <div class="nav-label">Insights</div>
+        <a data-nav="reports" href="reports.html"><i class="fa-solid fa-chart-line"></i>Reports</a>
+      </nav>
+      <div class="brandcard"><i class="fa-solid fa-leaf"></i><div><b>Rootz Hair Co</b><small>Warm. Considered. Yours.</small></div></div>
+    </aside>
+    <main>
+      <div class="container-fluid">
+
+            <section class="welcome page-head">
+              <div class="banner">
+                <span class="bubble"><i class="fa-regular fa-circle-user"></i></span>
+                <div>
+                  <h1 class="page-title">My Profile</h1>
+                  <p class="page-subtitle">Update your name, phone, and email. Your role cannot be changed here.</p>
+                </div>
+              </div>
+            </section>
+            <div id="pageAlert" class="alert d-none" role="alert"></div>
+            <div class="card panel-card">
+              <div class="card-body">
+                <form id="formProfile">
+                  <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <input class="form-control" id="profileRole" readonly />
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label class="form-label" for="profileFirst">First name</label>
+                      <input class="form-control" id="profileFirst" required />
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="profileLast">Last name</label>
+                      <input class="form-control" id="profileLast" required />
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <label class="form-label" for="profileEmail">Email</label>
+                    <input class="form-control" id="profileEmail" type="email" required />
+                  </div>
+                  <div class="mt-3">
+                    <label class="form-label" for="profilePhone">Phone</label>
+                    <input class="form-control" id="profilePhone" maxlength="10" required />
+                  </div>
+                  <button type="submit" class="btn btn-rootz mt-3" id="profileBtn">Save changes</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <footer><span>Rootz Hair Co &nbsp;•&nbsp; salon operations</span><span>Layout based on Start Bootstrap SB Admin (MIT)</span></footer>
+      </div>
+    </main>
+    <script src="vendor/sb-admin/bootstrap.bundle.min.js"></script>
+    <script src="vendor/sb-admin/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>

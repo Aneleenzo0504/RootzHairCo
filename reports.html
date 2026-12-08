@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="rootz-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reports — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body data-page="reports">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Rootz Hair Co home">
+        <span class="brand-logo-pill"><span class="logo logo--light logo--sm" data-logo></span></span>
+      </a>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search appointments, clients, or services..." aria-label="Search" /></label>
+      <div class="top-right">
+        <button type="button" class="shell-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+        <span class="bell"><i class="fa-regular fa-bell"></i><i class="dot"></i></span>
+        <div class="dropdown">
+          <a class="user" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar" id="navUserAvatar">RH</span>
+            <div><b id="navUserName">Loading…</b><small id="navUserRole"></small></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+            <li><a class="dropdown-item" href="login.html" id="navLogout">Log out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav class="nav">
+        <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a data-nav="appointments" href="appointments.html"><i class="fa-regular fa-calendar-check"></i>Appointments</a>
+        <a data-nav="weddings" href="weddings.html"><i class="fa-regular fa-gem"></i>Weddings</a>
+        <a data-nav="clients" href="clients.html"><i class="fa-solid fa-user-group"></i>Clients</a>
+        <a data-nav="inventory" href="inventory.html"><i class="fa-solid fa-box"></i>Inventory</a>
+        <a data-nav="checkout" href="checkout.html"><i class="fa-regular fa-credit-card"></i>Payments</a>
+        <a data-nav="users" href="users.html"><i class="fa-solid fa-user-gear"></i>User Accounts</a>
+        <a data-nav="profile" href="profile.html"><i class="fa-regular fa-circle-user"></i>My Profile</a>
+        <div class="nav-label">Insights</div>
+        <a data-nav="reports" href="reports.html"><i class="fa-solid fa-chart-line"></i>Reports</a>
+      </nav>
+      <div class="brandcard"><i class="fa-solid fa-leaf"></i><div><b>Rootz Hair Co</b><small>Warm. Considered. Yours.</small></div></div>
+    </aside>
+    <main>
+      <div class="container-fluid">
+
+            <section class="welcome page-head">
+              <div class="banner">
+                <span class="bubble"><i class="fa-solid fa-chart-line"></i></span>
+                <div>
+                  <h1 class="page-title">Reports</h1>
+                  <p class="page-subtitle">Staff-only insights from Power BI — switch pages in the report for each view.</p>
+                </div>
+              </div>
+            </section>
+            <div id="pageAlert" class="alert d-none" role="alert"></div>
+            <div class="card panel-card pbi-report-card">
+              <div class="card-header d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+                <span>Rootz reports</span>
+                <span class="pbi-report-pages">Daily Sales · Inventory Stock Level · Appointment Attendance · Customer Purchase History</span>
+              </div>
+              <div class="card-body pbi-frame-body">
+                <div class="pbi-frame-wrap">
+                  <iframe
+                    class="pbi-frame"
+                    title="RootzReports"
+                    src="https://app.powerbi.com/view?r=eyJrIjoiNGY4MTczMmYtYWY0My00MWUyLTk2OGUtYzg5NjY3MDhjNjM0IiwidCI6IjRiMWI5MDhjLTU1ODItNDM3Ny1iYTA3LWEzNmQ2NWUzNDkzNCIsImMiOjh9"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        <footer><span>Rootz Hair Co &nbsp;•&nbsp; salon operations</span><span>Layout based on Start Bootstrap SB Admin (MIT)</span></footer>
+      </div>
+    </main>
+
+    <script src="vendor/sb-admin/bootstrap.bundle.min.js"></script>
+    <script src="vendor/sb-admin/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      requireRole(["Owner", "Assistant"]);
+    </script>
+    <script src="js/layout.js"></script>
+    <script src="js/reports.js"></script>
+  </body>
+</html>

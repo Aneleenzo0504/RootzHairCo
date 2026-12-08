@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="rootz-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Accounts — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body data-page="users">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Rootz Hair Co home">
+        <span class="brand-logo-pill"><span class="logo logo--light logo--sm" data-logo></span></span>
+      </a>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search appointments, clients, or services..." aria-label="Search" /></label>
+      <div class="top-right">
+        <button type="button" class="shell-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+        <span class="bell"><i class="fa-regular fa-bell"></i><i class="dot"></i></span>
+        <div class="dropdown">
+          <a class="user" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar" id="navUserAvatar">RH</span>
+            <div><b id="navUserName">Loading…</b><small id="navUserRole"></small></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+            <li><a class="dropdown-item" href="login.html" id="navLogout">Log out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav class="nav">
+        <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a data-nav="appointments" href="appointments.html"><i class="fa-regular fa-calendar-check"></i>Appointments</a>
+        <a data-nav="weddings" href="weddings.html"><i class="fa-regular fa-gem"></i>Weddings</a>
+        <a data-nav="clients" href="clients.html"><i class="fa-solid fa-user-group"></i>Clients</a>
+        <a data-nav="inventory" href="inventory.html"><i class="fa-solid fa-box"></i>Inventory</a>
+        <a data-nav="checkout" href="checkout.html"><i class="fa-regular fa-credit-card"></i>Payments</a>
+        <a data-nav="users" href="users.html"><i class="fa-solid fa-user-gear"></i>User Accounts</a>
+        <a data-nav="profile" href="profile.html"><i class="fa-regular fa-circle-user"></i>My Profile</a>
+        <div class="nav-label">Insights</div>
+        <a data-nav="reports" href="reports.html"><i class="fa-solid fa-chart-line"></i>Reports</a>
+      </nav>
+      <div class="brandcard"><i class="fa-solid fa-leaf"></i><div><b>Rootz Hair Co</b><small>Warm. Considered. Yours.</small></div></div>
+    </aside>
+    <main>
+      <div class="container-fluid">
+
+            <section class="welcome page-head">
+              <div class="banner">
+                <span class="bubble"><i class="fa-solid fa-user-shield"></i></span>
+                <div>
+                  <h1 class="page-title">User Accounts</h1>
+                  <p class="page-subtitle">Add assistants, edit contact details, set up logins, change roles, and deactivate accounts.</p>
+                </div>
+              </div>
+              <button type="button" class="cta" data-bs-toggle="modal" data-bs-target="#modalAddUser">
+                <i class="fa-solid fa-plus"></i>Add New User
+              </button>
+            </section>
+            <div id="pageAlert" class="alert d-none" role="alert"></div>
+            <div class="card panel-card mb-4">
+              <div class="card-header">Staff</div>
+              <div class="card-body pt-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="staffBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="card panel-card mb-4">
+              <div class="card-header">
+                Clients
+                <div class="small text-muted fw-normal mt-1">
+                  A first booking creates the client profile with no login. Use Set Up Login when you
+                  are ready to give them sign-in details.
+                </div>
+              </div>
+              <div class="card-body pt-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Login</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="clientBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+        <footer><span>Rootz Hair Co &nbsp;•&nbsp; salon operations</span><span>Layout based on Start Bootstrap SB Admin (MIT)</span></footer>
+      </div>
+    </main>
+
+    <div class="modal fade" id="modalAddUser" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="formAddUser">
+          <div class="modal-header">
+            <h2 class="modal-title h5">Add New User</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="alert alert-danger d-none" id="addUserError"></div>
+            <div class="row g-3 account-form">
+              <div class="col-sm-6">
+                <label class="form-label" for="userFirst">First name</label>
+                <input class="form-control" id="userFirst" minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'\-]{0,48}[A-Za-zÀ-ÿ]" title="Letters, spaces, hyphens and apostrophes only (2–50 characters)" />
+                <div class="invalid-feedback" id="userFirstError"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="userLast">Last name</label>
+                <input class="form-control" id="userLast" minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'\-]{0,48}[A-Za-zÀ-ÿ]" title="Letters, spaces, hyphens and apostrophes only (2–50 characters)" />
+                <div class="invalid-feedback" id="userLastError"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="userEmail">Email</label>
+                <input class="form-control" id="userEmail" type="email" />
+                <div class="invalid-feedback" id="userEmailError"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="userPhone">Phone</label>
+                <input class="form-control" id="userPhone" maxlength="10" />
+                <div class="form-text">10-digit SA number, starting with 0.</div>
+                <div class="invalid-feedback" id="userPhoneError"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="userRole">Role</label>
+                <input class="form-control" id="userRole" value="Assistant" readonly />
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="userPassword">Temporary password</label>
+                <div class="password-field">
+                  <input class="form-control" id="userPassword" type="password" />
+                  <button type="button" class="password-toggle" aria-label="Show password">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+                <div class="form-text">Share this with the assistant yourself. No invite email is sent.</div>
+                <div class="invalid-feedback d-none" id="userPasswordError"></div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-rootz" id="addUserBtn">Create assistant</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalEditStaff" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="formEditStaff">
+          <div class="modal-header">
+            <h2 class="modal-title h5">Edit staff details</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="alert alert-danger d-none" id="editStaffError"></div>
+            <input type="hidden" id="editStaffId" />
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="editFirst">First name</label>
+                <input class="form-control" id="editFirst" required minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'\-]{0,48}[A-Za-zÀ-ÿ]" title="Letters, spaces, hyphens and apostrophes only (2–50 characters)" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="editLast">Last name</label>
+                <input class="form-control" id="editLast" required minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'\-]{0,48}[A-Za-zÀ-ÿ]" title="Letters, spaces, hyphens and apostrophes only (2–50 characters)" />
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="editEmail">Email</label>
+                <input class="form-control" id="editEmail" type="email" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="editPhone">Phone</label>
+                <input class="form-control" id="editPhone" maxlength="10" required />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-rootz" id="editStaffBtn">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalSetupLogin" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="formSetupLogin">
+          <div class="modal-header">
+            <h2 class="modal-title h5">Set up login</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="alert alert-danger d-none" id="setupLoginError"></div>
+            <input type="hidden" id="setupStaffId" />
+            <input type="hidden" id="setupKind" value="staff" />
+            <div class="mb-3">
+              <label class="form-label" for="setupEmail">Email</label>
+              <input class="form-control" id="setupEmail" type="email" readonly />
+            </div>
+            <div class="mb-0">
+              <label class="form-label" for="setupPassword">Temporary password</label>
+              <div class="password-field">
+                <input class="form-control" id="setupPassword" type="password" required />
+                <button type="button" class="password-toggle" aria-label="Show password">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="form-text">Share this with them yourself. No invite email is sent.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-rootz" id="setupLoginBtn">Create login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="vendor/sb-admin/bootstrap.bundle.min.js"></script>
+    <script src="vendor/sb-admin/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/password-toggle.js"></script>
+    <script src="js/users.js"></script>
+  </body>
+</html>

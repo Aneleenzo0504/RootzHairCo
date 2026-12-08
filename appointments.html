@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" class="rootz-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Appointments — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body data-page="appointments">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Rootz Hair Co home">
+        <span class="brand-logo-pill"><span class="logo logo--light logo--sm" data-logo></span></span>
+      </a>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search appointments, clients, or services..." aria-label="Search" /></label>
+      <div class="top-right">
+        <button type="button" class="shell-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+        <span class="bell"><i class="fa-regular fa-bell"></i><i class="dot"></i></span>
+        <div class="dropdown">
+          <a class="user" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar" id="navUserAvatar">RH</span>
+            <div><b id="navUserName">Loading…</b><small id="navUserRole"></small></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+            <li><a class="dropdown-item" href="login.html" id="navLogout">Log out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav class="nav">
+        <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a data-nav="appointments" href="appointments.html"><i class="fa-regular fa-calendar-check"></i>Appointments</a>
+        <a data-nav="weddings" href="weddings.html"><i class="fa-regular fa-gem"></i>Weddings</a>
+        <a data-nav="clients" href="clients.html"><i class="fa-solid fa-user-group"></i>Clients</a>
+        <a data-nav="inventory" href="inventory.html"><i class="fa-solid fa-box"></i>Inventory</a>
+        <a data-nav="checkout" href="checkout.html"><i class="fa-regular fa-credit-card"></i>Payments</a>
+        <a data-nav="users" href="users.html"><i class="fa-solid fa-user-gear"></i>User Accounts</a>
+        <a data-nav="profile" href="profile.html"><i class="fa-regular fa-circle-user"></i>My Profile</a>
+        <div class="nav-label">Insights</div>
+        <a data-nav="reports" href="reports.html"><i class="fa-solid fa-chart-line"></i>Reports</a>
+      </nav>
+      <div class="brandcard"><i class="fa-solid fa-leaf"></i><div><b>Rootz Hair Co</b><small>Warm. Considered. Yours.</small></div></div>
+    </aside>
+    <main>
+      <div class="container-fluid">
+
+            <section class="welcome page-head">
+              <div class="banner">
+                <span class="bubble"><i class="fa-regular fa-calendar-check"></i></span>
+                <div>
+                  <h1 class="page-title">Appointments</h1>
+                  <p class="page-subtitle">Book, confirm, reschedule and cancel — no double-booked stylists.</p>
+                </div>
+              </div>
+              <button type="button" class="cta" id="btnNewAppointment">
+                <i class="fa-solid fa-plus"></i>New Appointment
+              </button>
+            </section>
+
+            <div id="pageAlert" class="alert d-none" role="alert"></div>
+
+            <div class="card panel-card mb-4">
+              <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span>Bookings</span>
+                <div class="d-flex flex-wrap gap-2">
+                  <select class="form-select form-select-sm filter-select" id="filterStatus">
+                    <option value="">All statuses</option>
+                    <option>Pending</option>
+                    <option>Confirmed</option>
+                    <option>Completed</option>
+                    <option>Cancelled</option>
+                    <option>No-show</option>
+                  </select>
+                </div>
+              </div>
+              <div class="card-body pt-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>When</th>
+                        <th>Client</th>
+                        <th>Service</th>
+                        <th>Length</th>
+                        <th>Stylist</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="appointmentsBody">
+                      <tr>
+                        <td colspan="7" class="empty-note">Loading…</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        <footer><span>Rootz Hair Co &nbsp;•&nbsp; salon operations</span><span>Layout based on Start Bootstrap SB Admin (MIT)</span></footer>
+      </div>
+    </main>
+
+    <div class="modal fade" id="modalAppointment" tabindex="-1" aria-labelledby="modalAppointmentTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content rootz-modal">
+          <form id="formAppointment">
+            <input type="hidden" id="apptHairLength" value="" />
+            <div class="modal-header">
+              <h2 class="modal-title" id="modalAppointmentTitle">New Appointment</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="wizard-steps" aria-label="Booking steps">
+                <div class="wizard-step is-active" data-step-label="1">
+                  <span class="wizard-num">1</span>
+                  <span class="wizard-caption">Length &amp; service</span>
+                </div>
+                <div class="wizard-line"></div>
+                <div class="wizard-step" data-step-label="2">
+                  <span class="wizard-num">2</span>
+                  <span class="wizard-caption">Date &amp; time</span>
+                </div>
+                <div class="wizard-line"></div>
+                <div class="wizard-step" data-step-label="3">
+                  <span class="wizard-num">3</span>
+                  <span class="wizard-caption">Your information</span>
+                </div>
+                <div class="wizard-line"></div>
+                <div class="wizard-step" data-step-label="4">
+                  <span class="wizard-num">4</span>
+                  <span class="wizard-caption">Confirmation</span>
+                </div>
+              </div>
+
+              <div class="alert alert-danger d-none" id="appointmentError" role="alert"></div>
+
+              <section class="wizard-pane" data-pane="1">
+                <h3 class="wizard-pane-title">Select hair length</h3>
+                <p class="text-muted small mb-3">Choose a detailed length. The matching category button below highlights with it.</p>
+                <div class="hair-length-board">
+                  <div class="hair-group">
+                    <div class="hair-group-label">Short</div>
+                    <button type="button" class="hair-card" data-length="Buzz Cut" data-quick="Very Short">
+                      <span class="hair-silhouette hair-buzz" aria-hidden="true"></span>
+                      <span class="hair-card-name">Buzz Cut</span>
+                    </button>
+                    <button type="button" class="hair-card" data-length="Ear Length (Pixie)" data-quick="Short">
+                      <span class="hair-silhouette hair-pixie" aria-hidden="true"></span>
+                      <span class="hair-card-name">Ear Length (Pixie)</span>
+                    </button>
+                  </div>
+                  <div class="hair-group">
+                    <div class="hair-group-label">Medium</div>
+                    <button type="button" class="hair-card" data-length="Chin Length (Bob)" data-quick="Medium">
+                      <span class="hair-silhouette hair-bob" aria-hidden="true"></span>
+                      <span class="hair-card-name">Chin Length (Bob)</span>
+                    </button>
+                    <button type="button" class="hair-card" data-length="Shoulder Length (Lob)" data-quick="Medium">
+                      <span class="hair-silhouette hair-lob" aria-hidden="true"></span>
+                      <span class="hair-card-name">Shoulder Length (Lob)</span>
+                    </button>
+                  </div>
+                  <div class="hair-group">
+                    <div class="hair-group-label">Long</div>
+                    <button type="button" class="hair-card" data-length="Armpit Length" data-quick="Long">
+                      <span class="hair-silhouette hair-armpit" aria-hidden="true"></span>
+                      <span class="hair-card-name">Armpit Length</span>
+                    </button>
+                    <button type="button" class="hair-card" data-length="Mid-Back Length" data-quick="Long">
+                      <span class="hair-silhouette hair-midback" aria-hidden="true"></span>
+                      <span class="hair-card-name">Mid-Back Length</span>
+                    </button>
+                  </div>
+                  <div class="hair-group">
+                    <div class="hair-group-label">Extra Long</div>
+                    <button type="button" class="hair-card" data-length="Tailbone Length" data-quick="Extra Long">
+                      <span class="hair-silhouette hair-tailbone" aria-hidden="true"></span>
+                      <span class="hair-card-name">Tailbone Length</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="hair-quick-row" role="group" aria-label="Quick hair length">
+                  <button type="button" class="hair-quick" data-quick="Very Short">Very Short</button>
+                  <button type="button" class="hair-quick" data-quick="Short">Short</button>
+                  <button type="button" class="hair-quick" data-quick="Medium">Medium</button>
+                  <button type="button" class="hair-quick" data-quick="Long">Long</button>
+                  <button type="button" class="hair-quick" data-quick="Extra Long">Extra Long</button>
+                </div>
+
+                <h3 class="wizard-pane-title mt-4">Service</h3>
+                <label class="form-label" for="apptService">Select a service</label>
+                <select class="form-select" id="apptService"></select>
+                <div class="form-text" id="apptServiceHint"></div>
+              </section>
+
+              <section class="wizard-pane d-none" data-pane="2">
+                <h3 class="wizard-pane-title">Choose date &amp; time</h3>
+                <div class="mb-3">
+                  <label class="form-label" for="apptStaff">Stylist</label>
+                  <select class="form-select" id="apptStaff"></select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="apptDate">Date</label>
+                  <input type="hidden" id="apptDate" />
+                  <div class="booking-calendar" id="apptCalendar">
+                    <div class="booking-cal-nav">
+                      <button type="button" class="booking-cal-nav-btn" id="calPrev" aria-label="Previous month">
+                        <i class="fas fa-chevron-left"></i>
+                      </button>
+                      <span class="booking-cal-label" id="calMonthLabel"></span>
+                      <button type="button" class="booking-cal-nav-btn" id="calNext" aria-label="Next month">
+                        <i class="fas fa-chevron-right"></i>
+                      </button>
+                    </div>
+                    <div class="booking-cal-weekdays" aria-hidden="true">
+                      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+                      <span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                    <div class="booking-cal-grid" id="apptCalendarGrid"></div>
+                  </div>
+                </div>
+                <div class="mb-0">
+                  <label class="form-label" for="apptTime">Time</label>
+                  <input class="form-control" type="time" id="apptTime" />
+                </div>
+              </section>
+
+              <section class="wizard-pane d-none" data-pane="3">
+                <h3 class="wizard-pane-title">Your information</h3>
+                <div class="mb-3" id="customerFieldWrap">
+                  <label class="form-label" for="apptCustomer">Client</label>
+                  <select class="form-select" id="apptCustomer"></select>
+                </div>
+                <div class="row g-3 mb-3 d-none" id="walkinFields">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="walkinFirst">First name</label>
+                    <input class="form-control" id="walkinFirst" autocomplete="given-name" minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'\-]{0,48}[A-Za-zÀ-ÿ]" title="Letters, spaces, hyphens and apostrophes only (2–50 characters)" />
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="walkinLast">Last name</label>
+                    <input class="form-control" id="walkinLast" autocomplete="family-name" minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'\-]{0,48}[A-Za-zÀ-ÿ]" title="Letters, spaces, hyphens and apostrophes only (2–50 characters)" />
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="walkinEmail">Email</label>
+                    <input class="form-control" id="walkinEmail" type="email" autocomplete="email" />
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="walkinPhone">Phone</label>
+                    <input class="form-control" id="walkinPhone" maxlength="10" inputmode="numeric" />
+                    <div class="form-text">10-digit SA number, starting with 0.</div>
+                  </div>
+                </div>
+                <div class="row g-3 mb-3" id="clientInfoPreview">
+                  <div class="col-sm-6">
+                    <div class="detail-label">Name</div>
+                    <div id="infoName">—</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="detail-label">Email</div>
+                    <div id="infoEmail">—</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="detail-label">Phone</div>
+                    <div id="infoPhone">—</div>
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label" for="apptNotes">Notes</label>
+                  <textarea class="form-control" id="apptNotes" rows="2" placeholder="Optional requests or sensitivities"></textarea>
+                </div>
+              </section>
+
+              <section class="wizard-pane d-none" data-pane="4">
+                <h3 class="wizard-pane-title">Confirmation</h3>
+                <p class="text-muted small">Check the details, then confirm to place the booking as Pending.</p>
+                <dl class="confirm-list" id="confirmSummary"></dl>
+              </section>
+            </div>
+            <div class="modal-footer justify-content-between">
+              <button type="button" class="btn btn-outline-secondary" id="btnWizardBack">Back</button>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-rootz" id="btnWizardNext">Continue</button>
+                <button type="submit" class="btn btn-rootz d-none" id="btnSaveAppointment">Confirm booking</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalReschedule" tabindex="-1" aria-labelledby="modalRescheduleTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rootz-modal">
+          <form id="formReschedule">
+            <input type="hidden" id="rescheduleId" />
+            <div class="modal-header">
+              <h2 class="modal-title" id="modalRescheduleTitle">Reschedule</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-danger d-none" id="rescheduleError" role="alert"></div>
+              <p class="text-muted small mb-3" id="rescheduleSummary"></p>
+              <div class="mb-3">
+                <label class="form-label" for="rescheduleStaff">Staff</label>
+                <select class="form-select" id="rescheduleStaff" required></select>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="rescheduleDate">Date</label>
+                  <input class="form-control" type="date" id="rescheduleDate" required />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="rescheduleTime">Time</label>
+                  <input class="form-control" type="time" id="rescheduleTime" required />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-rootz">Save new time</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalProducts" tabindex="-1" aria-labelledby="modalProductsTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rootz-modal">
+          <form id="formProducts">
+            <input type="hidden" id="productsId" />
+            <input type="hidden" id="productsCompleteAfter" />
+            <div class="modal-header">
+              <h2 class="modal-title" id="modalProductsTitle">Products used</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-danger d-none" id="productsError" role="alert"></div>
+              <p class="text-muted small mb-2" id="productsSummary"></p>
+              <div class="detail-label mb-1">Already recorded</div>
+              <div class="mb-3" id="recordedUsageList"></div>
+              <div class="detail-label mb-2">Add products used in this service</div>
+              <div id="productUsageRows"></div>
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="btnAddProductUsage">
+                + Add product
+              </button>
+              <p class="form-text mb-0 mt-2">
+                Each product you add is deducted from stock. A sale is recorded for this appointment if one does not already exist.
+              </p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-rootz" id="btnSaveProducts">Record products used</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalCancel" tabindex="-1" aria-labelledby="modalCancelTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rootz-modal">
+          <form id="formCancel">
+            <input type="hidden" id="cancelId" />
+            <div class="modal-header">
+              <h2 class="modal-title" id="modalCancelTitle">Cancel appointment</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-danger d-none" id="cancelError" role="alert"></div>
+              <div class="alert alert-warning d-none" id="cancelFeeWarning" role="alert"></div>
+              <p class="mb-3" id="cancelSummary"></p>
+              <div class="mb-0">
+                <label class="form-label" for="cancelReason">Reason</label>
+                <textarea class="form-control" id="cancelReason" rows="2" placeholder="Optional"></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep booking</button>
+              <button type="submit" class="btn btn-danger" id="btnConfirmCancel">Cancel appointment</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/sb-admin/bootstrap.bundle.min.js"></script>
+    <script src="vendor/sb-admin/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/booking-wizard.js"></script>
+    <script src="js/appointments.js"></script>
+  </body>
+</html>

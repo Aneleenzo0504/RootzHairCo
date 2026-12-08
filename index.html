@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body data-page="dashboard">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Rootz Hair Co home">
+        <span class="brand-logo-pill"><span class="logo logo--light logo--sm" data-logo></span></span>
+      </a>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search appointments, clients, or services..." aria-label="Search" /></label>
+      <div class="top-right">
+        <button type="button" class="shell-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+        <span class="bell"><i class="fa-regular fa-bell"></i><i class="dot"></i></span>
+        <div class="dropdown">
+          <a class="user" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar" id="navUserAvatar">RH</span>
+            <div><b id="navUserName">Loading…</b><small id="navUserRole"></small></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+            <li><a class="dropdown-item" href="login.html" id="navLogout">Log out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav class="nav">
+        <a class="active" data-nav="dashboard" href="index.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a data-nav="appointments" href="appointments.html"><i class="fa-regular fa-calendar-check"></i>Appointments</a>
+        <a data-nav="weddings" href="weddings.html"><i class="fa-regular fa-gem"></i>Weddings</a>
+        <a data-nav="clients" href="clients.html"><i class="fa-solid fa-user-group"></i>Clients</a>
+        <a data-nav="inventory" href="inventory.html"><i class="fa-solid fa-box"></i>Inventory</a>
+        <a data-nav="checkout" href="checkout.html"><i class="fa-regular fa-credit-card"></i>Payments</a>
+        <a data-nav="users" href="users.html"><i class="fa-solid fa-user-gear"></i>User Accounts</a>
+        <a data-nav="profile" href="profile.html"><i class="fa-regular fa-circle-user"></i>My Profile</a>
+        <div class="nav-label">Insights</div>
+        <a data-nav="reports" href="reports.html"><i class="fa-solid fa-chart-line"></i>Reports</a>
+      </nav>
+      <div class="brandcard"><i class="fa-solid fa-leaf"></i><div><b>Rootz Hair Co</b><small>Warm. Considered. Yours.</small></div></div>
+    </aside>
+
+    <main>
+      <div class="container-fluid">
+        <div id="pageAlert" class="alert d-none" role="alert"></div>
+        <section class="welcome">
+          <div class="banner">
+            <h2 id="dashGreeting">Good afternoon</h2>
+            <p>Here's what's happening at Rootz Hair Co today.</p>
+          </div>
+          <a class="cta" href="appointments.html"><i class="fa-solid fa-plus"></i>New Appointment</a>
+        </section>
+        <section class="kpi-row">
+          <a class="stat" href="appointments.html">
+            <span class="bubble"><i class="fa-regular fa-calendar"></i></span>
+            <div>
+              <div class="t">Today's Appointments</div>
+              <div class="n" id="statTodayAppointments">—</div>
+              <small id="statTodayHint">Loading…</small>
+            </div>
+            <i class="chev fa-solid fa-chevron-right"></i>
+          </a>
+          <a class="stat" href="inventory.html">
+            <span class="bubble"><i class="fa-regular fa-bell"></i></span>
+            <div>
+              <div class="t">Low Stock Alerts</div>
+              <div class="n" id="statLowStock">—</div>
+              <small id="statLowStockHint">Loading…</small>
+            </div>
+            <i class="chev fa-solid fa-chevron-right"></i>
+          </a>
+          <a class="stat" href="weddings.html">
+            <span class="bubble"><i class="fa-regular fa-gem"></i></span>
+            <div>
+              <div class="t">Upcoming Weddings</div>
+              <div class="n" id="statUpcomingWeddings">—</div>
+              <small id="statWeddingsHint">Loading…</small>
+            </div>
+            <i class="chev fa-solid fa-chevron-right"></i>
+          </a>
+          <a class="stat dark" href="checkout.html">
+            <span class="bubble"><i class="fa-solid fa-coins"></i></span>
+            <div>
+              <div class="t">Revenue This Month</div>
+              <div class="n" id="statRevenue">—</div>
+              <small id="statRevenueHint">Loading…</small>
+            </div>
+            <i class="chev fa-solid fa-chevron-right"></i>
+          </a>
+        </section>
+
+        <div class="grid">
+          <div class="col">
+            <section class="card">
+              <div class="card-h"><span class="bubble"><i class="fa-regular fa-credit-card"></i></span><h3>Payment follow-up</h3><a class="viewall" href="checkout.html">View all <i class="fa-solid fa-chevron-right"></i></a></div>
+              <table>
+                <thead>
+                  <tr><th>Client</th><th>Date</th><th>Status</th><th>Outstanding</th><th></th></tr>
+                </thead>
+                <tbody id="outstandingBody">
+                  <tr><td colspan="5" class="empty-note">Loading…</td></tr>
+                </tbody>
+              </table>
+            </section>
+            <div class="sub">
+              <section class="card">
+                <div class="card-h"><span class="bubble"><i class="fa-solid fa-box"></i></span><h3>Low stock</h3><a class="viewall" href="inventory.html">View all <i class="fa-solid fa-chevron-right"></i></a></div>
+                <table>
+                  <thead>
+                    <tr><th>Product</th><th>Category</th><th>On hand</th><th>Min</th></tr>
+                  </thead>
+                  <tbody id="lowStockBody">
+                    <tr><td colspan="4" class="empty-note">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </section>
+              <section class="card">
+                <div class="card-h"><span class="bubble" style="background:#DDEFEA;color:var(--active1)"><i class="fa-solid fa-chart-simple"></i></span><h3>Quick stats</h3></div>
+                <div class="tiles">
+                  <div>Total Appointments<b id="qsAppointments">—</b><i class="fa-regular fa-calendar"></i></div>
+                  <div>Total Clients<b id="qsClients">—</b><i class="fa-solid fa-user-group"></i></div>
+                  <div>Products Low Stock<b id="qsLowStock">—</b><i class="fa-solid fa-box"></i></div>
+                  <div>Monthly Revenue<b id="qsRevenue">—</b><i class="fa-solid fa-coins"></i></div>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="col">
+            <section class="card">
+              <div class="card-h"><span class="bubble"><i class="fa-regular fa-calendar"></i></span><h3>Today on the floor</h3><a class="viewall" href="appointments.html">View all <i class="fa-solid fa-chevron-right"></i></a></div>
+              <table>
+                <thead>
+                  <tr><th>Time</th><th>Client</th><th>Service</th><th>Stylist</th><th>Status</th></tr>
+                </thead>
+                <tbody id="todayAppointmentsBody">
+                  <tr><td colspan="5" class="empty-note">Loading…</td></tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="card">
+              <div class="card-h"><span class="bubble"><i class="fa-regular fa-calendar"></i></span><h3>Upcoming</h3><a class="viewall" href="weddings.html">View all <i class="fa-solid fa-chevron-right"></i></a></div>
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Client</th><th>Sessions</th><th>Status</th></tr>
+                </thead>
+                <tbody id="upcomingWeddingsBody">
+                  <tr><td colspan="4" class="empty-note">Loading…</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+        </div>
+        <footer><span>Rootz Hair Co &nbsp;•&nbsp; salon operations</span><span>Layout based on Start Bootstrap SB Admin (MIT)</span></footer>
+      </div>
+    </main>
+
+    <script src="vendor/sb-admin/bootstrap.bundle.min.js"></script>
+    <script src="vendor/sb-admin/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      requireRole(["Owner", "Assistant"]);
+    </script>
+    <script src="js/layout.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

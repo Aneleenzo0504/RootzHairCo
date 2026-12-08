@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="rootz-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payments — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body data-page="checkout">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Rootz Hair Co home">
+        <span class="brand-logo-pill"><span class="logo logo--light logo--sm" data-logo></span></span>
+      </a>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search appointments, clients, or services..." aria-label="Search" /></label>
+      <div class="top-right">
+        <button type="button" class="shell-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+        <span class="bell"><i class="fa-regular fa-bell"></i><i class="dot"></i></span>
+        <div class="dropdown">
+          <a class="user" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar" id="navUserAvatar">RH</span>
+            <div><b id="navUserName">Loading…</b><small id="navUserRole"></small></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+            <li><a class="dropdown-item" href="login.html" id="navLogout">Log out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav class="nav">
+        <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a data-nav="appointments" href="appointments.html"><i class="fa-regular fa-calendar-check"></i>Appointments</a>
+        <a data-nav="weddings" href="weddings.html"><i class="fa-regular fa-gem"></i>Weddings</a>
+        <a data-nav="clients" href="clients.html"><i class="fa-solid fa-user-group"></i>Clients</a>
+        <a data-nav="inventory" href="inventory.html"><i class="fa-solid fa-box"></i>Inventory</a>
+        <a data-nav="checkout" href="checkout.html"><i class="fa-regular fa-credit-card"></i>Payments</a>
+        <a data-nav="users" href="users.html"><i class="fa-solid fa-user-gear"></i>User Accounts</a>
+        <a data-nav="profile" href="profile.html"><i class="fa-regular fa-circle-user"></i>My Profile</a>
+        <div class="nav-label">Insights</div>
+        <a data-nav="reports" href="reports.html"><i class="fa-solid fa-chart-line"></i>Reports</a>
+      </nav>
+      <div class="brandcard"><i class="fa-solid fa-leaf"></i><div><b>Rootz Hair Co</b><small>Warm. Considered. Yours.</small></div></div>
+    </aside>
+    <main>
+      <div class="container-fluid">
+
+            <section class="welcome page-head">
+              <div class="banner">
+                <span class="bubble"><i class="fa-regular fa-credit-card"></i></span>
+                <div>
+                  <h1 class="page-title">Payments</h1>
+                  <p class="page-subtitle">Checkout completed appointments, walk-in sales, and outstanding balances.</p>
+                </div>
+              </div>
+              <div class="no-print glass-segment" id="checkoutModeSeg">
+                <button type="button" class="glass-segment-item is-active" data-mode="appointment" id="btnModeAppointment">
+                  Appointment
+                </button>
+                <button type="button" class="glass-segment-item" data-mode="sale" id="btnModeSale">
+                  New Sale
+                </button>
+              </div>
+            </section>
+
+            <div id="pageAlert" class="alert d-none no-print" role="alert"></div>
+
+            <div class="row g-4">
+              <div class="col-lg-8">
+                <div class="card panel-card mb-4 no-print">
+                  <div class="card-header" id="checkoutFormTitle">Appointment checkout</div>
+                  <div class="card-body">
+                    <form id="formCheckout">
+                      <div id="appointmentFields">
+                        <div class="mb-3">
+                          <label class="form-label" for="checkoutAppointment">Completed appointment</label>
+                          <select class="form-select" id="checkoutAppointment"></select>
+                        </div>
+                      </div>
+
+                      <div id="saleFields" class="d-none">
+                        <div class="mb-3">
+                          <label class="form-label" for="checkoutCustomer">Client</label>
+                          <select class="form-select" id="checkoutCustomer"></select>
+                        </div>
+                        <div class="mb-2 d-flex justify-content-between align-items-center">
+                          <label class="form-label mb-0">Products</label>
+                          <button type="button" class="btn btn-sm btn-outline-rootz" id="btnAddLine">Add product</button>
+                        </div>
+                        <div id="saleLines"></div>
+                      </div>
+
+                      <div class="row g-3">
+                        <div class="col-md-6">
+                          <label class="form-label" for="checkoutDiscount">Discount (R)</label>
+                          <input type="number" min="0" step="0.01" class="form-control" id="checkoutDiscount" value="0" />
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label" for="checkoutLoyalty">Loyalty points to redeem</label>
+                          <input type="number" min="0" step="1" class="form-control" id="checkoutLoyalty" value="0" />
+                          <div class="form-text" id="loyaltyHint">1 point = R1</div>
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label" for="checkoutMethod">Payment method</label>
+                          <select class="form-select" id="checkoutMethod">
+                            <option value="Cash">Cash</option>
+                            <option value="Card">Card</option>
+                            <option value="EFT">EFT</option>
+                          </select>
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label" for="checkoutPaid">Amount paid</label>
+                          <input type="number" min="0" step="0.01" class="form-control" id="checkoutPaid" />
+                        </div>
+                      </div>
+                      <div class="mt-3">
+                        <button type="submit" class="btn btn-rootz" id="btnTakePayment">Take payment</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="card panel-card mb-4 no-print">
+                  <div class="card-header">Outstanding follow-up</div>
+                  <div class="card-body pt-0">
+                    <div class="table-responsive">
+                      <table class="table align-middle mb-0">
+                        <thead>
+                          <tr>
+                            <th>Client</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Due</th>
+                            <th></th>
+                          </tr>
+                        </thead>
+                        <tbody id="followUpBody">
+                          <tr>
+                            <td colspan="5" class="empty-note">Loading…</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="card panel-card mb-4">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Summary</span>
+                    <button type="button" class="btn btn-sm btn-outline-rootz no-print" id="btnPrintReceipt">
+                      Print
+                    </button>
+                  </div>
+                  <div class="card-body" id="receiptHost">
+                    <p class="empty-note mb-0">Select an appointment or start a new sale.</p>
+                  </div>
+                </div>
+
+                <div class="card panel-card mb-4 no-print">
+                  <div class="card-header">Refund</div>
+                  <div class="card-body">
+                    <p class="small text-muted">Refunds go back to the original payment method only.</p>
+                    <form id="formRefund">
+                      <input type="hidden" id="refundTransactionId" />
+                      <div class="mb-3">
+                        <label class="form-label" for="refundMethod">Original method</label>
+                        <select class="form-select" id="refundMethod">
+                          <option value="Cash">Cash</option>
+                          <option value="Card">Card</option>
+                          <option value="EFT">EFT</option>
+                        </select>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="refundAmount">Refund amount</label>
+                        <input type="number" min="0" step="0.01" class="form-control" id="refundAmount" />
+                      </div>
+                      <button type="submit" class="btn btn-outline-danger" id="btnRefund" disabled>Process refund</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <footer><span>Rootz Hair Co &nbsp;•&nbsp; salon operations</span><span>Layout based on Start Bootstrap SB Admin (MIT)</span></footer>
+      </div>
+    </main>
+
+    <script src="vendor/sb-admin/bootstrap.bundle.min.js"></script>
+    <script src="vendor/sb-admin/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      requireRole(["Owner", "Assistant"]);
+    </script>
+    <script src="js/layout.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="rootz-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inventory — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body data-page="inventory">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Rootz Hair Co home">
+        <span class="brand-logo-pill"><span class="logo logo--light logo--sm" data-logo></span></span>
+      </a>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search appointments, clients, or services..." aria-label="Search" /></label>
+      <div class="top-right">
+        <button type="button" class="shell-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+        <span class="bell"><i class="fa-regular fa-bell"></i><i class="dot"></i></span>
+        <div class="dropdown">
+          <a class="user" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar" id="navUserAvatar">RH</span>
+            <div><b id="navUserName">Loading…</b><small id="navUserRole"></small></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+            <li><a class="dropdown-item" href="login.html" id="navLogout">Log out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav class="nav">
+        <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a data-nav="appointments" href="appointments.html"><i class="fa-regular fa-calendar-check"></i>Appointments</a>
+        <a data-nav="weddings" href="weddings.html"><i class="fa-regular fa-gem"></i>Weddings</a>
+        <a data-nav="clients" href="clients.html"><i class="fa-solid fa-user-group"></i>Clients</a>
+        <a data-nav="inventory" href="inventory.html"><i class="fa-solid fa-box"></i>Inventory</a>
+        <a data-nav="checkout" href="checkout.html"><i class="fa-regular fa-credit-card"></i>Payments</a>
+        <a data-nav="users" href="users.html"><i class="fa-solid fa-user-gear"></i>User Accounts</a>
+        <a data-nav="profile" href="profile.html"><i class="fa-regular fa-circle-user"></i>My Profile</a>
+        <div class="nav-label">Insights</div>
+        <a data-nav="reports" href="reports.html"><i class="fa-solid fa-chart-line"></i>Reports</a>
+      </nav>
+      <div class="brandcard"><i class="fa-solid fa-leaf"></i><div><b>Rootz Hair Co</b><small>Warm. Considered. Yours.</small></div></div>
+    </aside>
+    <main>
+      <div class="container-fluid">
+
+            <div id="pageAlert" class="alert d-none" role="alert"></div>
+
+            <section class="welcome page-head">
+              <div class="banner">
+                <span class="bubble"><i class="fa-solid fa-box"></i></span>
+                <div>
+                  <h1 class="inv-page-title">Products &amp; Stock Management</h1>
+                  <p class="inv-page-sub">Rootz Hair Co.</p>
+                  <span class="inv-alert-pill" id="lowStockBadge">⚠ 0 Low Stock Alerts</span>
+                </div>
+              </div>
+              <button type="button" class="cta" id="btnAddProduct">
+                <i class="fa-solid fa-plus"></i>Add Product
+              </button>
+            </section>
+
+            <section class="kpi-row" aria-label="Inventory totals">
+              <a class="inv-kpi inv-kpi--teal" href="#inventoryListCard" data-inv-filter="all">
+                <div class="inv-kpi-main">
+                  <span class="inv-kpi-icon" aria-hidden="true"><i class="fa-regular fa-box"></i></span>
+                  <div>
+                    <div class="inv-stat-label">Total Products</div>
+                    <p class="inv-stat-value" id="statTotalProducts">—</p>
+                  </div>
+                </div>
+                <div class="inv-kpi-foot">
+                  <span class="inv-kpi-meta" id="statTotalTrend"><i class="inv-kpi-dot"></i>In catalogue</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </div>
+              </a>
+              <a class="inv-kpi inv-kpi--mint" href="#inventoryListCard" data-inv-filter="low">
+                <div class="inv-kpi-main">
+                  <span class="inv-kpi-icon" aria-hidden="true"><i class="fa-regular fa-circle-exclamation"></i></span>
+                  <div>
+                    <div class="inv-stat-label">Low Stock Items</div>
+                    <p class="inv-stat-value" id="statLowStockItems">—</p>
+                  </div>
+                </div>
+                <div class="inv-kpi-foot">
+                  <span class="inv-kpi-meta" id="statLowTrend"><i class="inv-kpi-dot"></i>All healthy</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </div>
+              </a>
+              <a class="inv-kpi inv-kpi--teal" href="#inventoryListCard" data-inv-filter="all">
+                <div class="inv-kpi-main">
+                  <span class="inv-kpi-icon" aria-hidden="true"><i class="fa-regular fa-money-bill-1"></i></span>
+                  <div>
+                    <div class="inv-stat-label">Stock Value</div>
+                    <p class="inv-stat-value" id="statInventoryValue">—</p>
+                  </div>
+                </div>
+                <div class="inv-kpi-foot">
+                  <span class="inv-kpi-meta" id="statValueTrend"><i class="inv-kpi-dot"></i>At unit price</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </div>
+              </a>
+              <a class="inv-kpi inv-kpi--mint" href="#inventoryListCard" data-inv-filter="all">
+                <div class="inv-kpi-main">
+                  <span class="inv-kpi-icon" aria-hidden="true"><i class="fa-regular fa-chart-bar"></i></span>
+                  <div>
+                    <div class="inv-stat-label">Total Value</div>
+                    <p class="inv-stat-value" id="statTotalValue">—</p>
+                  </div>
+                </div>
+                <div class="inv-kpi-foot">
+                  <span class="inv-kpi-meta" id="statTotalValueTrend"><i class="inv-kpi-dot"></i>Current on-hand</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </div>
+              </a>
+            </section>
+
+            <div class="inv-filter-bar mb-3">
+              <input
+                type="search"
+                class="form-control"
+                id="productSearch"
+                placeholder="Search products or categories..."
+              />
+              <select class="form-select" id="filterCategory">
+                <option value="">All Categories</option>
+                <option>Hair Care</option>
+                <option>Colour</option>
+                <option>Treatment</option>
+                <option>Equipment</option>
+                <option>Retail</option>
+              </select>
+              <label class="inv-check">
+                <input type="checkbox" id="filterLowOnly" />
+                Low Stock Only
+              </label>
+            </div>
+
+            <div class="card panel-card mb-4" id="inventoryListCard">
+              <div class="card-header" id="inventoryListTitle">Inventory List (0 items)</div>
+              <div class="card-body pt-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0 inv-table">
+                    <thead>
+                      <tr>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Supplier</th>
+                        <th>Stock</th>
+                        <th>Reorder Level</th>
+                        <th>Unit Cost</th>
+                        <th>Unit Price</th>
+                        <th>Margin</th>
+                        <th class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="inventoryBody">
+                      <tr>
+                        <td colspan="9" class="empty-note">Loading…</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        <footer><span>Rootz Hair Co &nbsp;•&nbsp; salon operations</span><span>Layout based on Start Bootstrap SB Admin (MIT)</span></footer>
+      </div>
+    </main>
+
+    <div class="modal fade" id="modalProduct" tabindex="-1" aria-labelledby="modalProductTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rootz-modal">
+          <form id="formProduct">
+            <div class="modal-header">
+              <h2 class="modal-title" id="modalProductTitle">Add Product</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-danger d-none" id="productError" role="alert"></div>
+              <div class="mb-3">
+                <label class="form-label" for="productName">Product name</label>
+                <input class="form-control" id="productName" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="productCategory">Category</label>
+                <select class="form-select" id="productCategory" required>
+                  <option value="Hair Care">Hair Care</option>
+                  <option value="Colour">Colour</option>
+                  <option value="Treatment">Treatment</option>
+                  <option value="Equipment">Equipment</option>
+                  <option value="Retail">Retail</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="productSupplier">Supplier</label>
+                <input class="form-control" id="productSupplier" />
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="productStock">Stock level</label>
+                  <input class="form-control" type="number" id="productStock" min="0" step="1" value="0" required />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="productMin">Reorder level</label>
+                  <input class="form-control" type="number" id="productMin" min="0" step="1" value="5" required />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="productCost">Unit cost (ZAR)</label>
+                  <input class="form-control" type="number" id="productCost" min="0" step="0.01" value="0" required />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="productSelling">Unit price (ZAR)</label>
+                  <input class="form-control" type="number" id="productSelling" min="0" step="0.01" required />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-rootz">Save product</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalEdit" tabindex="-1" aria-labelledby="modalEditTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rootz-modal">
+          <form id="formEdit">
+            <input type="hidden" id="editId" />
+            <div class="modal-header">
+              <h2 class="modal-title" id="modalEditTitle">Edit product</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-danger d-none" id="editError" role="alert"></div>
+              <div class="mb-3">
+                <label class="form-label" for="editName">Product name</label>
+                <input class="form-control" id="editName" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="editCategory">Category</label>
+                <select class="form-select" id="editCategory" required>
+                  <option value="Hair Care">Hair Care</option>
+                  <option value="Colour">Colour</option>
+                  <option value="Treatment">Treatment</option>
+                  <option value="Equipment">Equipment</option>
+                  <option value="Retail">Retail</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="editSupplier">Supplier</label>
+                <input class="form-control" id="editSupplier" />
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="editMin">Reorder level</label>
+                  <input class="form-control" type="number" id="editMin" min="0" step="1" required />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="editCost">Unit cost (ZAR)</label>
+                  <input class="form-control" type="number" id="editCost" min="0" step="0.01" required />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="editSelling">Unit price (ZAR)</label>
+                  <input class="form-control" type="number" id="editSelling" min="0" step="0.01" required />
+                </div>
+              </div>
+              <hr />
+              <p class="detail-label mb-2">Record a purchase</p>
+              <p class="small text-muted mb-2" id="editQtyHint"></p>
+              <div class="row g-2">
+                <div class="col-sm-4">
+                  <label class="form-label" for="editPurchaseQty">Quantity purchased</label>
+                  <input class="form-control" type="number" id="editPurchaseQty" min="1" step="1" />
+                </div>
+                <div class="col-sm-4">
+                  <label class="form-label" for="editPurchaseCost">Unit cost (ZAR)</label>
+                  <input class="form-control" type="number" id="editPurchaseCost" min="0" step="0.01" />
+                </div>
+                <div class="col-sm-4">
+                  <label class="form-label" for="editPurchaseDate">Purchase date</label>
+                  <input class="form-control" type="date" id="editPurchaseDate" />
+                </div>
+              </div>
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
+                <div>
+                  <div class="detail-label">Total cost</div>
+                  <div id="editPurchaseTotal">R0.00</div>
+                </div>
+                <button type="button" class="btn btn-outline-rootz" id="btnEditRestock">Record purchase</button>
+              </div>
+              <hr />
+              <p class="detail-label mb-2">Purchase history</p>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Qty</th>
+                      <th>Unit cost</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="purchaseHistoryBody">
+                    <tr>
+                      <td colspan="4" class="empty-note">No purchases recorded yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <hr />
+              <p class="detail-label mb-2">Deduct stock</p>
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <label class="form-label" for="editDeductQty">Quantity used</label>
+                  <div class="input-group">
+                    <input class="form-control" type="number" id="editDeductQty" min="1" step="1" />
+                    <button type="button" class="btn btn-outline-danger" id="btnEditDeduct">Use</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-rootz">Save changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalDiscontinue" tabindex="-1" aria-labelledby="modalDiscontinueTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rootz-modal">
+          <form id="formDiscontinue">
+            <input type="hidden" id="discontinueId" />
+            <div class="modal-header">
+              <h2 class="modal-title" id="modalDiscontinueTitle">Discontinue product</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-danger d-none" id="discontinueError" role="alert"></div>
+              <p id="discontinueSummary"></p>
+              <p class="small text-muted mb-0">Blocked if this product is linked to an active appointment.</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep</button>
+              <button type="submit" class="btn btn-danger">Discontinue</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/sb-admin/bootstrap.bundle.min.js"></script>
+    <script src="vendor/sb-admin/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      requireRole(["Owner", "Assistant"]);
+    </script>
+    <script src="js/layout.js"></script>
+    <script src="js/inventory.js"></script>
+  </body>
+</html>

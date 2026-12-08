@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" class="rootz-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reset password — Rootz Hair Co</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="vendor/sb-admin/styles.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/theme-rootz.css" rel="stylesheet" />
+    <script src="js/logo.js" defer></script>
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <div class="login-brand">
+        <div class="logo logo--light logo--lg" data-logo></div>
+        <h1>Choose a new password</h1>
+        <p class="login-lead">Use the link from your email, then set a password you will remember.</p>
+      </div>
+      <div class="login-card">
+        <form id="formReset" novalidate>
+          <div class="alert alert-danger d-none" id="resetAlert" role="alert"></div>
+          <div class="mb-3">
+            <label class="form-label" for="resetPassword">New password</label>
+            <div class="password-field">
+              <input class="form-control" id="resetPassword" type="password" autocomplete="new-password" />
+              <button type="button" class="password-toggle" aria-label="Show password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="resetPasswordConfirm">Confirm password</label>
+            <div class="password-field">
+              <input class="form-control" id="resetPasswordConfirm" type="password" autocomplete="new-password" />
+              <button type="button" class="password-toggle" aria-label="Show password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="login-submit" id="resetBtn">Update password</button>
+          <a class="login-back d-inline-block mt-2" href="login.html">Back to sign in</a>
+        </form>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/password-toggle.js"></script>
+    <script src="js/reset.js"></script>
+  </body>
+</html>
